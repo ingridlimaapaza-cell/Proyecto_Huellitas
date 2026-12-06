@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,15 +8,16 @@
 
     <title>Un lugar, una huella | Adopción responsable</title>
 
-    <!-- CONEXIÓN CON GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- ARCHIVO DE ESTILOS -->
-    <link rel="stylesheet" href="styles.css">
+    <!-- FUENTE DE ICONOS -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
 
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -25,24 +25,49 @@
     <!-- ENCABEZADO -->
     <header class="encabezado">
 
-        <a class="encabezado__logo-contenedor" href="#inicio">
-            <img
-                class="encabezado__logo-imagen"
-                src="logo-refugio.jfif"
-                alt="Logo de Un lugar, una huella"
-            >
+        <!-- LOGO DE TEXTO CON ICONO DE PATITAS -->
+        <a class="encabezado__logo-contenedor" href="#inicio"
+           style="text-decoration: none; color: inherit; display: inline-flex; align-items: center; gap: 8px;">
+
+            <span class="material-symbols-rounded"
+                  aria-hidden="true"
+                  style="font-size: 38px; color: #C87565;">
+                pets
+            </span>
+
+            <span style="display: flex; flex-direction: column; line-height: 1.05;">
+
+                <span style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #754D43;">
+                    Un lugar,
+                </span>
+
+                <span style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #C87565;">
+                    una huella
+                </span>
+
+            </span>
+
         </a>
 
         <nav class="encabezado__navegacion" aria-label="Navegación principal">
             <a class="encabezado__enlace" href="#inicio">Inicio</a>
             <a class="encabezado__enlace" href="#categorias">Nuestros peludos</a>
             <a class="encabezado__enlace" href="#adopcion">Adopciones</a>
+            <a class="encabezado__enlace" href="#favoritos">Favoritos ♡</a>
             <a class="encabezado__enlace" href="#beneficios">Beneficios</a>
-            <a class="encabezado__enlace" href="#pasos">Cómo adoptar</a>
             <a class="encabezado__enlace" href="#nosotros">Nosotros</a>
-            <a class="encabezado__enlace" href="#preguntas">Preguntas</a>
             <a class="encabezado__enlace" href="#contacto">Contacto</a>
         </nav>
+
+        <button
+            class="encabezado__boton-tema"
+            id="cambiar-tema"
+            type="button"
+            aria-label="Cambiar tema"
+            aria-pressed="false"
+        >
+            ☾
+        </button>
 
     </header>
 
@@ -74,14 +99,25 @@
 
                     <a class="portada__boton" href="#adopcion">
                         Encuentra a tu compañero
+                        <span>→</span>
                     </a>
 
                     <a class="portada__enlace" href="#nosotros">
-                        Conoce nuestro proyecto
+                        Conoce nuestra historia
                     </a>
 
                 </div>
 
+                <div class="portada__detalle">
+                    <span>🐾</span>
+                    <p>Pequeñas vidas, grandes historias de amor.</p>
+                </div>
+
+            </div>
+
+            <div class="portada__decoracion" aria-hidden="true">
+                <span>♡</span>
+                <span>🐾</span>
             </div>
 
         </section>
@@ -90,11 +126,22 @@
         <!-- BIENVENIDA -->
         <section class="bienvenida">
 
+            <div class="bienvenida__imagen">
+                <img
+                    src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85"
+                    alt="Dos perros disfrutando juntos"
+                    loading="lazy"
+                >
+
+                <div class="bienvenida__etiqueta">
+                    <span>♡</span>
+                    <p>El amor también tiene cuatro patas.</p>
+                </div>
+            </div>
+
             <div class="bienvenida__contenido">
 
-                <span class="seccion__etiqueta">
-                    UNA SEGUNDA OPORTUNIDAD
-                </span>
+                <span class="seccion__etiqueta">UNA SEGUNDA OPORTUNIDAD</span>
 
                 <h2 class="bienvenida__titulo">
                     No necesitas cambiar el mundo, solo el mundo de uno.
@@ -107,6 +154,10 @@
                     amor para ofrecer.
                 </p>
 
+                <a class="enlace-texto" href="#adopcion">
+                    Conoce a nuestros peluditos →
+                </a>
+
             </div>
 
         </section>
@@ -117,9 +168,7 @@
 
             <div class="seccion__encabezado">
 
-                <span class="seccion__etiqueta">
-                    CONOCE A NUESTROS AMIGOS
-                </span>
+                <span class="seccion__etiqueta">CONOCE A NUESTROS AMIGOS</span>
 
                 <h2 class="seccion__titulo">
                     ¿Quién se robará tu corazón?
@@ -134,17 +183,32 @@
 
             <div class="categorias__lista">
 
-                <div class="categorias__boton">
+                <button
+                    class="categorias__boton categorias__boton--activo"
+                    type="button"
+                    data-filtro="todos"
+                    aria-pressed="true"
+                >
                     Todos los peluditos
-                </div>
+                </button>
 
-                <div class="categorias__boton">
-                    Perritos
-                </div>
+                <button
+                    class="categorias__boton"
+                    type="button"
+                    data-filtro="perro"
+                    aria-pressed="false"
+                >
+                    🐶 Perritos
+                </button>
 
-                <div class="categorias__boton">
-                    Gatitos
-                </div>
+                <button
+                    class="categorias__boton"
+                    type="button"
+                    data-filtro="gato"
+                    aria-pressed="false"
+                >
+                    🐱 Gatitos
+                </button>
 
             </div>
 
@@ -152,30 +216,127 @@
 
 
         <!-- ADOPCIONES -->
-        <section class="adopcion" id="adopcion">
+        <section class="adopcion" id="adopcion"
+            data-api-url="https://huachitos.cl/api/animales">
 
             <div class="seccion__encabezado">
 
-                <span class="seccion__etiqueta">
-                    ELLOS TE ESTÁN ESPERANDO
-                </span>
+                <span class="seccion__etiqueta">ELLOS TE ESTÁN ESPERANDO</span>
 
                 <h2 class="seccion__titulo">
                     Encuentra a tu nuevo mejor amigo
                 </h2>
 
                 <p class="seccion__descripcion">
-                    Estamos preparando un espacio para mostrar
-                    a los animalitos que buscan un hogar.
+                    Explora los perfiles, descubre sus historias
+                    y encuentra esa conexión especial.
                 </p>
 
             </div>
 
-            <div class="adopcion__lista-animales">
+
+            <!-- BUSCADOR -->
+            <form class="adopcion__formulario-busqueda" id="formulario-busqueda">
+
+                <label for="buscar-animal" class="adopcion__etiqueta-busqueda">
+                    Buscar por nombre
+                </label>
+
+                <input
+                    class="adopcion__campo-busqueda"
+                    id="buscar-animal"
+                    name="buscar"
+                    type="search"
+                    placeholder="¿Buscas a alguien especial?"
+                    autocomplete="off"
+                >
+
+                <button class="adopcion__boton-busqueda" type="submit">
+                    Buscar
+                </button>
+
+            </form>
+
+
+            <!-- MENSAJE DE CARGA -->
+            <p class="adopcion__mensaje-carga" id="mensaje-carga" role="status">
+                Preparando muchas huellitas para ti...
+            </p>
+
+
+            <!-- MENSAJE DE ERROR -->
+            <div class="adopcion__mensaje-error" id="mensaje-error" role="alert" hidden>
+
+                <p id="texto-error">
+                    No pudimos cargar los perfiles.
+                </p>
+
+                <button
+                    class="adopcion__boton-reintentar"
+                    id="reintentar-carga"
+                    type="button"
+                >
+                    Intentar nuevamente
+                </button>
+
+            </div>
+
+
+            <!-- INSTRUCCIONES -->
+            <div class="adopcion__instrucciones">
+
+                <span>♡</span>
 
                 <p>
-                    Próximamente encontrarás aquí a nuestros
-                    peluditos disponibles para adopción.
+                    Guarda tus favoritos con el corazón y descubre
+                    más información en el botón de detalles.
+                </p>
+
+            </div>
+
+
+            <!-- TARJETAS DINÁMICAS -->
+            <div
+                class="adopcion__lista-animales adopcion__lista-mazo"
+                id="lista-animales"
+                aria-label="Animales disponibles para adopción"
+                aria-live="polite"
+            ></div>
+
+
+            <p class="adopcion__credito-api">
+                Perfiles compartidos gracias a la labor de
+                <a href="https://huachitos.cl/" target="_blank" rel="noopener noreferrer">
+                    Huachitos
+                </a>.
+            </p>
+
+        </section>
+
+
+        <!-- FAVORITOS -->
+        <section class="favoritos" id="favoritos">
+
+            <div class="seccion__encabezado">
+
+                <span class="seccion__etiqueta">TUS PREFERIDOS</span>
+
+                <h2 class="seccion__titulo">
+                    Esos pequeños flechazos ♡
+                </h2>
+
+                <p class="seccion__descripcion">
+                    Aquí encontrarás a los peluditos que guardaste
+                    porque lograron conquistar tu corazón.
+                </p>
+
+            </div>
+
+            <div class="favoritos__lista" id="lista-favoritos">
+
+                <p class="favoritos__vacio">
+                    Todavía no tienes favoritos.
+                    ¡Ve a conocer a nuestros peluditos!
                 </p>
 
             </div>
@@ -183,23 +344,16 @@
         </section>
 
 
-        <!-- NUEVA SECCIÓN: BENEFICIOS -->
+        <!-- BENEFICIOS -->
         <section class="beneficios" id="beneficios">
 
             <div class="seccion__encabezado">
 
-                <span class="seccion__etiqueta">
-                    ADOPTAR CAMBIA VIDAS
-                </span>
+                <span class="seccion__etiqueta">ADOPTAR ES TRANSFORMAR VIDAS</span>
 
                 <h2 class="seccion__titulo">
-                    ¿Por qué elegir la adopción?
+                    Un pequeño gesto, un amor inmenso
                 </h2>
-
-                <p class="seccion__descripcion">
-                    Adoptar es una decisión que beneficia tanto
-                    a los animales como a las personas.
-                </p>
 
             </div>
 
@@ -207,39 +361,41 @@
 
                 <article class="beneficios__tarjeta">
 
-                    <h3 class="beneficios__titulo">
-                        Una segunda oportunidad
-                    </h3>
+                    <div class="beneficios__icono">🏡</div>
 
-                    <p class="beneficios__descripcion">
-                        Brindas un hogar a un animal que necesita
-                        cariño, protección y una familia.
+                    <h3>Un hogar seguro</h3>
+
+                    <p>
+                        Le brindas protección, tranquilidad y
+                        una familia donde pueda sentirse querido.
                     </p>
 
                 </article>
 
+
                 <article class="beneficios__tarjeta">
 
-                    <h3 class="beneficios__titulo">
-                        Compañía y cariño
-                    </h3>
+                    <div class="beneficios__icono">♡</div>
 
-                    <p class="beneficios__descripcion">
-                        Incorporas a tu vida un compañero que puede
-                        llenar tus días de momentos especiales.
+                    <h3>Amor incondicional</h3>
+
+                    <p>
+                        Recibirás una compañía sincera,
+                        llena de cariño y momentos inolvidables.
                     </p>
 
                 </article>
 
+
                 <article class="beneficios__tarjeta">
 
-                    <h3 class="beneficios__titulo">
-                        Adopción responsable
-                    </h3>
+                    <div class="beneficios__icono">🐾</div>
 
-                    <p class="beneficios__descripcion">
-                        Ayudas a promover el respeto y el cuidado
-                        de los animales que necesitan un hogar.
+                    <h3>Cambias una vida</h3>
+
+                    <p>
+                        Cada adopción responsable representa
+                        una nueva oportunidad para un animalito.
                     </p>
 
                 </article>
@@ -249,72 +405,111 @@
         </section>
 
 
-        <!-- NUEVA SECCIÓN: PASOS PARA ADOPTAR -->
-        <section class="pasos" id="pasos">
+        <!-- PASOS DE ADOPCIÓN -->
+        <section class="pasos-adopcion" id="pasos">
 
-            <div class="seccion__encabezado">
+            <div class="pasos-adopcion__contenido">
 
                 <span class="seccion__etiqueta">
-                    UNA NUEVA HISTORIA COMIENZA
+                    EL COMIENZO DE UNA GRAN HISTORIA
                 </span>
 
                 <h2 class="seccion__titulo">
-                    ¿Cómo sería el proceso de adopción?
+                    ¿Cómo puedes darle un hogar?
                 </h2>
 
                 <p class="seccion__descripcion">
-                    Conoce los pasos básicos para darle la bienvenida
-                    a un nuevo integrante de tu familia.
+                    Adoptar es una decisión importante.
+                    Estos son algunos pasos para comenzar.
                 </p>
+
+
+                <div class="pasos-adopcion__lista">
+
+                    <article class="pasos-adopcion__paso">
+
+                        <span class="pasos-adopcion__numero">01</span>
+
+                        <div>
+                            <h3>Encuentra tu conexión</h3>
+                            <p>
+                                Explora los perfiles y conoce
+                                a los animalitos que buscan una familia.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="pasos-adopcion__paso">
+
+                        <span class="pasos-adopcion__numero">02</span>
+
+                        <div>
+                            <h3>Conoce su historia</h3>
+                            <p>
+                                Revisa su publicación original y
+                                consulta los requisitos de adopción.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="pasos-adopcion__paso">
+
+                        <span class="pasos-adopcion__numero">03</span>
+
+                        <div>
+                            <h3>Prepara su nuevo hogar</h3>
+                            <p>
+                                Organiza un espacio seguro,
+                                prepara sus necesidades y recibe
+                                a tu nuevo compañero.
+                            </p>
+                        </div>
+
+                    </article>
+
+                </div>
 
             </div>
 
-            <div class="pasos__lista">
+        </section>
 
-                <article class="pasos__tarjeta">
 
-                    <span class="pasos__numero">01</span>
+        <!-- HISTORIAS -->
+        <section class="historias" id="historias">
 
-                    <h3 class="pasos__titulo">
-                        Conoce a los animalitos
-                    </h3>
+            <div class="historias__contenido">
 
-                    <p class="pasos__descripcion">
-                        Explora los perfiles y descubre cuál de ellos
-                        podría convertirse en tu compañero.
+                <span class="seccion__etiqueta">MÁS QUE UNA MASCOTA</span>
+
+                <h2 class="historias__titulo">
+                    A veces, quien necesita un hogar
+                    termina encontrando una familia.
+                </h2>
+
+                <blockquote class="historias__mensaje">
+
+                    <p>
+                        "Hasta que no hayas amado a un animal,
+                        una parte de tu alma permanecerá dormida".
                     </p>
 
-                </article>
+                    <cite>— Anatole France</cite>
 
-                <article class="pasos__tarjeta">
+                </blockquote>
 
-                    <span class="pasos__numero">02</span>
+            </div>
 
-                    <h3 class="pasos__titulo">
-                        Infórmate sobre la adopción
-                    </h3>
+            <div class="historias__imagen">
 
-                    <p class="pasos__descripcion">
-                        Conoce las necesidades del animal y asegúrate
-                        de estar preparado para asumir esta responsabilidad.
-                    </p>
-
-                </article>
-
-                <article class="pasos__tarjeta">
-
-                    <span class="pasos__numero">03</span>
-
-                    <h3 class="pasos__titulo">
-                        Prepárate para recibirlo
-                    </h3>
-
-                    <p class="pasos__descripcion">
-                        Prepara un espacio seguro y lleno de cariño
-                        para comenzar una nueva historia juntos.
-                    </p>
-
-                </article>
+                <img
+                    src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=85"
+                    alt="Perro acompañado de su familia"
+                    loading="lazy"
+                >
 
             </div>
 
@@ -324,20 +519,38 @@
         <!-- NOSOTROS -->
         <section class="nosotros" id="nosotros">
 
+            <div class="nosotros__imagen">
+
+                <img
+                    src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85"
+                    alt="Perro disfrutando de un paseo"
+                    loading="lazy"
+                >
+
+            </div>
+
             <div class="nosotros__contenido">
 
-                <span class="seccion__etiqueta">
-                    NUESTRA IDEA
-                </span>
+                <span class="seccion__etiqueta">NUESTRA HISTORIA</span>
 
                 <h2 class="seccion__titulo">
                     Un lugar, una huella.
                 </h2>
 
                 <p>
-                    Somos un proyecto que busca promover la adopción
-                    responsable y acercar a las personas a los animales
+                    Nacimos con la ilusión de crear un espacio
+                    donde las personas puedan descubrir animalitos
                     que necesitan una segunda oportunidad.
+                </p>
+
+                <p>
+                    Trabajamos con los perfiles compartidos por
+                    Huachitos para acercar a más perritos y gatitos
+                    a familias responsables.
+                </p>
+
+                <p class="nosotros__frase">
+                    Porque cada huella merece dejar una historia bonita.
                 </p>
 
             </div>
@@ -345,80 +558,76 @@
         </section>
 
 
-        <!-- NUEVA SECCIÓN: PREGUNTAS FRECUENTES -->
+        <!-- PREGUNTAS FRECUENTES -->
         <section class="preguntas" id="preguntas">
 
             <div class="seccion__encabezado">
 
-                <span class="seccion__etiqueta">
-                    QUEREMOS AYUDARTE
-                </span>
+                <span class="seccion__etiqueta">QUEREMOS AYUDARTE</span>
 
                 <h2 class="seccion__titulo">
                     Preguntas frecuentes
                 </h2>
 
-                <p class="seccion__descripcion">
-                    Algunas respuestas que pueden ayudarte
-                    a conocer mejor la adopción responsable.
-                </p>
-
             </div>
+
 
             <div class="preguntas__lista">
 
                 <details class="preguntas__elemento">
 
-                    <summary class="preguntas__pregunta">
-                        ¿Qué significa adoptar responsablemente?
+                    <summary>
+                        ¿Por qué es importante adoptar?
                     </summary>
 
-                    <p class="preguntas__respuesta">
-                        Significa comprometerse con el bienestar del
-                        animal, brindándole alimentación, atención,
-                        protección y cariño durante toda su vida.
+                    <p>
+                        Porque brindas una oportunidad a un animalito
+                        que necesita un hogar y ayudas a promover
+                        la adopción responsable.
                     </p>
 
                 </details>
 
+
                 <details class="preguntas__elemento">
 
-                    <summary class="preguntas__pregunta">
-                        ¿Puedo adoptar si nunca tuve una mascota?
+                    <summary>
+                        ¿Cómo sé si estoy preparado para adoptar?
                     </summary>
 
-                    <p class="preguntas__respuesta">
-                        Sí. Lo importante es informarse sobre sus
-                        necesidades y estar dispuesto a aprender
-                        y asumir los cuidados necesarios.
+                    <p>
+                        Debes considerar el tiempo, el compromiso,
+                        los gastos veterinarios, la alimentación
+                        y el espacio que necesitará tu nuevo compañero.
                     </p>
 
                 </details>
 
+
                 <details class="preguntas__elemento">
 
-                    <summary class="preguntas__pregunta">
-                        ¿Qué debo considerar antes de adoptar?
+                    <summary>
+                        ¿Cómo puedo comunicarme para adoptar?
                     </summary>
 
-                    <p class="preguntas__respuesta">
-                        Debes considerar el tiempo, el espacio,
-                        los gastos y la responsabilidad que implica
-                        cuidar de un animal.
+                    <p>
+                        Cada perfil cuenta con un enlace a su
+                        publicación original, donde podrás consultar
+                        directamente con la persona responsable.
                     </p>
 
                 </details>
 
+
                 <details class="preguntas__elemento">
 
-                    <summary class="preguntas__pregunta">
-                        ¿Qué hago si encuentro un animal que me interesa?
+                    <summary>
+                        ¿Puedo guardar mis animalitos favoritos?
                     </summary>
 
-                    <p class="preguntas__respuesta">
-                        Puedes informarte sobre su historia,
-                        sus necesidades y los requisitos del proceso
-                        de adopción antes de tomar una decisión.
+                    <p>
+                        ¡Claro! Solo debes presionar el corazón
+                        que aparece en cada tarjeta.
                     </p>
 
                 </details>
@@ -428,26 +637,26 @@
         </section>
 
 
-        <!-- NUEVA SECCIÓN: CONTACTO -->
+        <!-- CONTACTO -->
         <section class="contacto" id="contacto">
 
             <div class="contacto__contenido">
 
                 <span class="seccion__etiqueta">
-                    TU HISTORIA PUEDE COMENZAR AQUÍ
+                    SU PRÓXIMA HISTORIA PUEDE SER CONTIGO
                 </span>
 
                 <h2 class="contacto__titulo">
-                    Hay una huellita esperando por ti.
+                    Hay una huellita esperando encontrarte.
                 </h2>
 
                 <p class="contacto__descripcion">
-                    Conoce nuestro proyecto y descubre la importancia
-                    de brindar una segunda oportunidad a los animales.
+                    Tal vez hoy encuentres a ese compañero
+                    que hará tus días mucho más especiales.
                 </p>
 
                 <a class="contacto__boton" href="#adopcion">
-                    Conoce las adopciones
+                    Encuentra a tu peludito →
                 </a>
 
             </div>
@@ -460,20 +669,29 @@
     <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
 
-        <p>
-            Un lugar, una huella.
+        <a class="pie-pagina__logo" href="#inicio">
+            🐾 Un lugar, una huella
+        </a>
+
+        <p class="pie-pagina__descripcion">
+            Cada patita merece un lugar en el mundo.
         </p>
 
-        <p>
-            Cada patita merece un lugar en el mundo. ♡
+        <nav class="pie-pagina__navegacion" aria-label="Navegación del pie de página">
+
+            <a href="#inicio">Inicio</a>
+            <a href="#adopcion">Adopciones</a>
+            <a href="#favoritos">Favoritos</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+
+        </nav>
+
+        <p class="pie-pagina__derechos">
+            Proyecto estudiantil | Hecho con amor por los animales. ♡
         </p>
 
     </footer>
 
-
-    <!-- ARCHIVO JAVASCRIPT -->
-    <script src="script.js" defer></script>
-
 </body>
-
 </html>
