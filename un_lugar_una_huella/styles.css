@@ -1,7 +1,3 @@
-/* =====================================================
-1. VARIABLES Y CONFIGURACIÓN GENERAL
-   ===================================================== */
-
 :root {
     --color-principal: #71866a;
     --color-principal-oscuro: #50664c;
@@ -19,9 +15,7 @@
     --ancho: 1200px;
 }
 
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -37,6 +31,7 @@ body {
     background: var(--color-fondo);
     color: var(--color-texto);
     line-height: 1.7;
+    transition: background .3s, color .3s;
 }
 
 img {
@@ -49,6 +44,29 @@ a {
     text-decoration: none;
 }
 
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ENCABEZADO */
 .encabezado {
     min-height: 85px;
     padding: 12px 5%;
@@ -93,6 +111,24 @@ a {
     color: var(--color-acento);
 }
 
+.encabezado__boton-tema {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-secundario);
+    color: var(--color-principal-oscuro);
+    font-size: 1.5rem;
+    transition: transform .25s;
+    flex-shrink: 0;
+}
+
+.encabezado__boton-tema:hover {
+    transform: rotate(20deg);
+}
+
+
+/* ESTILOS COMPARTIDOS DE SECCIONES */
 .seccion__encabezado {
     max-width: 760px;
     margin: 0 auto 45px;
@@ -121,6 +157,20 @@ a {
     font-size: 1rem;
 }
 
+.enlace-texto {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--color-acento-oscuro);
+    font-weight: 800;
+    transition: transform .2s;
+}
+
+.enlace-texto:hover {
+    transform: translateX(5px);
+}
+
+
+/* PORTADA PRINCIPAL */
 
 .portada {
     min-height: 650px;
@@ -129,6 +179,7 @@ a {
     align-items: center;
     position: relative;
     overflow: hidden;
+
     background:
         linear-gradient(
             90deg,
@@ -137,6 +188,7 @@ a {
             rgba(25, 35, 27, .15) 100%
         ),
         url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=2000&q=90');
+
     background-size: cover;
     background-position: center 45%;
     color: white;
@@ -188,10 +240,12 @@ a {
     gap: 18px;
 }
 
-.portada__boton {
+.portada__boton,
+.contacto__boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
     padding: 15px 25px;
     border-radius: 35px;
     background: var(--color-acento);
@@ -200,9 +254,14 @@ a {
     transition: background .25s, transform .25s;
 }
 
-.portada__boton:hover {
+.portada__boton:hover,
+.contacto__boton:hover {
     background: var(--color-acento-oscuro);
     transform: translateY(-4px);
+}
+
+.portada__boton span {
+    font-size: 1.2rem;
 }
 
 .portada__enlace {
@@ -213,4 +272,268 @@ a {
 
 .portada__enlace:hover {
     text-decoration: underline;
+}
+
+.portada__detalle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 55px;
+    color: rgba(255,255,255,.9);
+    font-size: .9rem;
+}
+
+.portada__detalle span {
+    font-size: 1.6rem;
+}
+
+.portada__decoracion {
+    position: absolute;
+    right: 9%;
+    bottom: 10%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: rgba(255,255,255,.5);
+    font-size: 3rem;
+}
+
+/* MODO OSCURO */
+body.modo-oscuro {
+    --color-principal: #8fa987;
+    --color-principal-oscuro: #a9c29f;
+    --color-secundario: #28352b;
+    --color-fondo: #171d19;
+    --color-tarjeta: #222b24;
+    --color-acento: #d28c6d;
+    --color-acento-oscuro: #e0a58b;
+    --color-texto: #f0f0e9;
+    --color-texto-suave: #b3bcb2;
+    --color-borde: #39453b;
+}
+
+body.modo-oscuro .encabezado,
+body.modo-oscuro .adopcion__formulario-busqueda,
+body.modo-oscuro .adopcion__instrucciones,
+body.modo-oscuro .adopcion__tarjeta-animal,
+body.modo-oscuro .favoritos__tarjeta,
+body.modo-oscuro .preguntas__elemento {
+    background-color: var(--color-tarjeta);
+}
+
+body.modo-oscuro .bienvenida__etiqueta {
+    background: var(--color-tarjeta);
+}
+
+body.modo-oscuro .adopcion__campo-busqueda {
+    background: #171d19;
+    color: white;
+}
+
+body.modo-oscuro .categorias,
+body.modo-oscuro .beneficios {
+    background: var(--color-fondo);
+    background-image: none;
+}
+
+body.modo-oscuro .categorias__boton {
+    background: var(--color-tarjeta);
+    color: var(--color-texto);
+}
+
+body.modo-oscuro .categorias__boton--activo {
+    background: var(--color-principal);
+    color: #172017;
+}
+
+body.modo-oscuro .beneficios__tarjeta {
+    background: var(--color-tarjeta);
+}
+
+body.modo-oscuro .beneficios__tarjeta h3 {
+    color: var(--color-principal-oscuro);
+}
+
+body.modo-oscuro .pasos-adopcion__paso {
+    background: var(--color-tarjeta);
+}
+
+body.modo-oscuro .favoritos__vacio {
+    background: var(--color-tarjeta);
+}
+
+body.modo-oscuro .ventana-detalles__cerrar {
+    background: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+/* PASOS DE ADOPCIÓN */
+
+.pasos-adopcion {
+    padding: 110px 7%;
+    background:
+        linear-gradient(rgba(30,42,32,.78), rgba(30,42,32,.78)),
+        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+.pasos-adopcion__contenido {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.pasos-adopcion .seccion__titulo {
+    color: white;
+}
+
+.pasos-adopcion .seccion__descripcion {
+    color: rgba(255,255,255,.85);
+    margin-bottom: 40px;
+}
+
+.pasos-adopcion__paso {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    margin: 18px auto;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.95);
+    text-align: left;
+    box-shadow: var(--sombra);
+}
+
+.pasos-adopcion__numero {
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-principal);
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.pasos-adopcion__paso h3 {
+    margin-bottom: 6px;
+    color: var(--color-principal-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+}
+
+.pasos-adopcion__paso p {
+    color: var(--color-texto-suave);
+    font-size: .95rem;
+}
+
+
+/* HISTORIAS */
+.historias {
+    max-width: var(--ancho);
+    margin: auto;
+    padding: 110px 7%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.historias__titulo {
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.25;
+}
+
+.historias__mensaje {
+    padding: 25px;
+    border-left: 5px solid var(--color-acento);
+    border-radius: 0 15px 15px 0;
+    background: var(--color-secundario);
+}
+
+.historias__mensaje p {
+    color: var(--color-principal-oscuro);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+}
+
+.historias__mensaje cite {
+    display: block;
+    margin-top: 15px;
+    color: var(--color-acento);
+    font-size: .9rem;
+    font-weight: 800;
+}
+
+.historias__imagen img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: var(--sombra);
+}
+
+/* FAVORITOS */
+
+.favoritos {
+    padding: 100px 7%;
+    background: var(--color-secundario);
+}
+
+.favoritos__lista {
+    max-width: var(--ancho);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.favoritos__tarjeta {
+    padding: 18px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: var(--sombra);
+    text-align: left;
+    transition: transform .25s;
+}
+
+.favoritos__tarjeta:hover {
+    transform: translateY(-6px);
+}
+
+.favoritos__imagen {
+    width: 100%;
+    height: 210px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: var(--color-secundario);
+}
+
+.favoritos__nombre {
+    margin: 10px 0;
+    color: var(--color-texto);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+}
+
+.favoritos__detalle {
+    color: var(--color-texto-suave);
+    font-size: .9rem;
+    margin-bottom: 12px;
+}
+
+.favoritos__vacio {
+    grid-column: 1 / -1;
+    padding: 35px;
+    color: var(--color-texto-suave);
+    text-align: center;
+    background: rgba(255,255,255,.65);
+    border-radius: 18px;
 }
