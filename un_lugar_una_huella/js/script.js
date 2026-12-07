@@ -1,60 +1,40 @@
-/*script.js*/
-
 "use strict";
 
-/* =====================================================
-   1. ELEMENTOS DEL HTML
-   ===================================================== */
-
+/* ELEMENTOS DEL HTML */
 // Sección donde se encuentra la API.
 const seccionAdopcion = document.getElementById("adopcion");
-
 // Contenedor de las tarjetas de animales.
 const listaAnimales = document.getElementById("lista-animales");
-
 // Elementos para mostrar mensajes.
 const mensajeCarga = document.getElementById("mensaje-carga");
 const mensajeError = document.getElementById("mensaje-error");
 const textoError = document.getElementById("texto-error");
-
 // Formulario y campo de búsqueda.
 const formularioBusqueda = document.getElementById("formulario-busqueda");
 const campoBusqueda = document.getElementById("buscar-animal");
-
 // Botones del tema y de reintento.
 const botonTema = document.getElementById("cambiar-tema");
 const botonReintentar = document.getElementById("reintentar-carga");
-
 // Botones de categorías.
 const botonesFiltro = document.querySelectorAll("[data-filtro]");
-
 // Contenedor de favoritos.
 const listaFavoritos = document.getElementById("lista-favoritos");
 
 
-/* =====================================================
-   2. VARIABLES
-   ===================================================== */
-
+/* VARIABLES */
 // Aquí se almacenarán todos los animales recibidos de la API.
 let animales = [];
-
 // Aquí estarán los animales que cumplen los filtros.
 let animalesFiltradosActuales = [];
-
 // Categoría seleccionada.
 let categoriaSeleccionada = "todos";
-
 // Posición actual del mazo.
 let indiceMazo = 0;
-
 // Set almacena los identificadores de los favoritos.
 const favoritos = new Set();
 
 
-/* =====================================================
-   3. FUNCIONES AUXILIARES
-   ===================================================== */
+/* FUNCIONES AUXILIARES */
 
 // Convierte caracteres especiales en entidades HTML
 // para evitar que los datos se interpreten como etiquetas.
@@ -116,9 +96,7 @@ function obtenerImagen(animal) {
 }
 
 
-/* =====================================================
-   4. VENTANA DE DETALLES
-   ===================================================== */
+/* VENTANA DE DETALLES */
 
 // Crea la ventana emergente solamente una vez.
 
@@ -209,9 +187,7 @@ function crearVentanaDetalles() {
 }
 
 
-/* =====================================================
-   5. MOSTRAR DETALLES DE UN ANIMAL
-   ===================================================== */
+/* MOSTRAR DETALLES DE UN ANIMAL */
 
 function mostrarDetalles(idAnimal) {
 
@@ -234,7 +210,6 @@ function mostrarDetalles(idAnimal) {
 
 
     // Nombre.
-
     ventana.querySelector(".ventana-detalles__nombre").textContent =
         animal.nombre || "Animal sin nombre";
 
@@ -326,10 +301,7 @@ function mostrarDetalles(idAnimal) {
 }
 
 
-/* =====================================================
-   6. CREAR TARJETAS DE ANIMALES
-   ===================================================== */
-
+/* CREAR TARJETAS DE ANIMALES */
 function crearTarjeta(animal, posicion) {
 
     // Datos del animal.
@@ -500,9 +472,7 @@ function crearTarjeta(animal, posicion) {
 }
 
 
-/* =====================================================
-   7. MOSTRAR FAVORITOS
-   ===================================================== */
+/* MOSTRAR FAVORITOS */
 
 function mostrarFavoritos() {
 
@@ -616,9 +586,7 @@ function mostrarFavoritos() {
 }
 
 
-/* =====================================================
-   8. FILTRAR ANIMALES
-   ===================================================== */
+/* FILTRAR ANIMALES */
 
 function obtenerAnimalesFiltrados() {
 
@@ -664,9 +632,7 @@ function obtenerAnimalesFiltrados() {
 }
 
 
-/* =====================================================
-   9. MOSTRAR ANIMALES EN EL MAZO
-   ===================================================== */
+/* MOSTRAR ANIMALES EN EL MAZO */
 
 function mostrarAnimales(reiniciarMazo = false) {
 
@@ -744,9 +710,7 @@ function mostrarAnimales(reiniciarMazo = false) {
 }
 
 
-/* =====================================================
-   10. CARGAR ANIMALES DESDE HUACHITOS
-   ===================================================== */
+/* CARGAR ANIMALES DESDE HUACHITOS */
 
 async function cargarAnimales() {
 
@@ -840,10 +804,7 @@ async function cargarAnimales() {
 
 }
 
-
-/* =====================================================
-   11. CAMBIAR MODO CLARO Y OSCURO
-   ===================================================== */
+/* CAMBIAR MODO CLARO Y OSCURO */
 
 function cambiarTema() {
 
@@ -869,10 +830,7 @@ function cambiarTema() {
 }
 
 
-/* =====================================================
-   12. EVENTO DEL BUSCADOR
-   ===================================================== */
-
+/* EVENTO DEL BUSCADOR */
 formularioBusqueda.addEventListener("submit", (evento) => {
 
     evento.preventDefault();
@@ -882,9 +840,7 @@ formularioBusqueda.addEventListener("submit", (evento) => {
 });
 
 
-/* =====================================================
-   13. EVENTOS DE LOS FILTROS
-   ===================================================== */
+/* EVENTOS DE LOS FILTROS */
 
 botonesFiltro.forEach((boton) => {
 
@@ -925,9 +881,7 @@ botonesFiltro.forEach((boton) => {
 });
 
 
-/* =====================================================
-   14. EVENTOS DE LAS TARJETAS
-   ===================================================== */
+/* EVENTOS DE LAS TARJETAS */
 
 listaAnimales.addEventListener("click", (evento) => {
 
@@ -1023,9 +977,7 @@ listaAnimales.addEventListener("click", (evento) => {
 });
 
 
-/* =====================================================
-   15. EVENTOS DE LOS FAVORITOS
-   ===================================================== */
+/* EVENTOS DE LOS FAVORITOS */
 
 listaFavoritos.addEventListener("click", (evento) => {
 
@@ -1048,10 +1000,7 @@ listaFavoritos.addEventListener("click", (evento) => {
 });
 
 
-/* =====================================================
-   16. EVENTOS GENERALES
-   ===================================================== */
-
+/* EVENTOS GENERALES */
 // Cambiar tema.
 
 botonTema.addEventListener(
@@ -1068,9 +1017,7 @@ botonReintentar.addEventListener(
 );
 
 
-/* =====================================================
-   17. INICIAR LA PÁGINA
-   ===================================================== */
+/* INICIAR LA PÁGINA */
 
 // Cargar animales al abrir la página.
 
